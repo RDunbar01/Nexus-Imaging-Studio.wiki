@@ -1,3 +1,21 @@
+## Current release: 3.2.13
+
+Nexus Imaging Studio **3.2.13** is published as experimental Windows disk-imaging and formatting software. Its source, installer and package components are available; publication is **not Windows or hardware certification**. Use the matching application, installer, manifest and data files together. The previous baseline was 3.2.12.
+
+- **Runtime:** use Windows and standard **64-bit CPython 3.12 with Tkinter/Tcl-Tk**. Python must already be installed. **PyTorch is not required.** Python 3.12 is the recommended interpreter, not certification of a broader Python-version range.
+- **Download and installation:** download the entire [3.2.13 package directory](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13), not just the installer. Keep installer.py, package_manifest.json and all .nxd files together; follow the [installation instructions](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt). There is **no approved standalone hosted browser trial**. An HTML preview cannot perform physical-disk operations.
+- **Safety and validation:** back up data and verify the **exact target device** before any authorized write. The audited code fails closed when boot/system/partition safety flags are uncertain, checks bounds and distinguishes partial verification. Tests used safe files and mocks; they do **not** qualify Windows/Tk launch, administrator prompts, real-device writes or native exFAT operations. Existing optional native backends still require their documented consent. See the [validation record](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/RELEASE_VALIDATION.json).
+- **Package limits:** each .nxd data component is at most **10,000,000 bytes**; each individual distributed file, before installation, is **below 20,000,000 bytes**. Reconstructed files, installed files and the total download can be larger; these limits do not apply to them.
+
+**Current licensing:** Nexus-owned software is for **personal, non-commercial use only**. Other use, including commercial use, modification or redistribution, requires express written consent from the rights holder. Third-party components retain their own licenses and notices; previously granted rights and rights that cannot lawfully be restricted remain unchanged. See the [current README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md).
+
+---
+
+## Historical documentation below: not current release guidance
+
+**The original text below is retained as historical documentation based on the inspected v3.2.4 release. Its version, installation, runtime, license and performance claims are not statements about 3.2.13. Previously granted license rights and upstream licenses, credits and notices remain preserved.**
+
+
 # Welcome to NEXUS Imaging Studio
 ### Prepare your boot drive. Verify the result. Use the remaining space.
 
