@@ -1,35 +1,26 @@
 # Nexus Imaging Studio
 
-Nexus OS の開発作業に向けた Windows 用のディスクイメージ・リムーバブルメディアツールです。バージョン **3.2.13** は、イメージ書き込み、バックアップ、パーティション管理、検証を Python/Tk デスクトップアプリにまとめています。
+**ブラウザー版 1.0 · Windows デスクトップ版 3.2.13**
 
-**[デスクトップ用コンポーネントをダウンロード](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)** · [README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
+**[ブラウザーで試す](https://rdunbar01.github.io/Nexus-Imaging-Studio/Nexus_Imaging_Studio_Browser_v1.html)** · [Windows 版をダウンロード](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13) · [現在の README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
 
-**書き込み、フォーマット、再パーティション化、論理消去はデータを永久に失わせる可能性があります。ディスク全体を別の物理デバイスへバックアップし、対象を確認してください。評価には使い捨て可能なメディアを使用してください。**
+## ブラウザーでできること
 
-## 主な機能
+ローカルの非圧縮イメージを選ぶか、**Try synthetic image** で明示的に生成されたテストイメージを試します。MBR パーティションの範囲と重複、プライマリ GPT ヘッダーとテーブルの CRC・配置、ISO 9660 シグネチャを調べます。バックグラウンド worker で 4 MiB 単位の SHA-256 計算と参照ハッシュ比較を行い、検査 JSON、ログ、実行コマンドを含まない準備チェックリストを保存できます。ファイルはアップロードされません。Python や PyTorch は不要です。
 
-- 対応するディスクイメージを選択したリムーバブルメディアに書き込み、読み戻し検証の範囲を報告。
-- リムーバブルディスクを raw イメージにバックアップし、SHA-256 と取得記録を保存。
-- レイアウトと空き容量が許す範囲でパーティションを確認・管理し、対応ボリュームのフォーマットとドライブ文字割り当てを実行。
-- 対応する読み取り専用ディスクイメージから削除ファイルの候補を調べ、選択した結果を別の保存先へ抽出。
-- 検証付きの論理上書きを実施し、AEGIS によって処理状態、エラー、限定された復旧対応を記録。
+単一 HTML に画面、アルゴリズム、worker を内蔵し、オンライン評価とダウンロード後のオフライン利用を簡単にしています。これによって Windows の raw ディスクへのアクセス権が得られるわけではありません。**ブラウザーでは物理ドライブへの書き込み、フォーマット、消去、バックアップ、修復、復旧はできません。** 容量は手入力であり、自動検出ではありません。GPT テーブルの検査上限は 4 MiB です。バックアップ GPT、ファイルシステム、ブートローダー、物理メディアは検証しません。シグネチャやハッシュの一致だけでは起動可能性や配布元の身元を証明できません。
 
-## 技術的な貢献
+## デスクトップ機能と技術的貢献
 
-デスクトップの操作手順と AEGIS 安全層により、raw ディスク I/O と Windows ストレージ機能に、対象の識別確認、保護ディスクのガード、範囲検査、操作ログ、部分的な検証の明示を組み合わせています。AEGIS は認識したエラーに対して決定論的に応答します。安全機構があっても、選択したディスクの確認は必要です。
+別の Windows アプリはイメージ書き込みと読み戻し、raw バックアップ、パーティション・ボリューム管理、および対応する読み取り専用イメージからの復旧処理を提供します。AEGIS は決定論的なエラー対応、対象ディスクの識別、保護ディスクのガード、範囲チェック、ログ、部分検証の明示を組み合わせます。ブラウザー版は、特権を必要とするデスクトップ処理をインストールせずに、読み取り専用の準備段階を試せるようにします。
 
-## インストール、安全性、制限
-
-物理デバイスを変更しないローカル画面プレビューには、`python installer.py --no-launch` でインストールし、展開先で `python Nexus_Imaging_Studio_v3_2_13_Experimental_exFAT.pyw --preview` を実行します。プレビューでは物理ディスクを列挙せず、ハードウェア操作を有効にしません。書き込み成功は、すべての ISO が USB 起動可能になることを意味しません。論理上書きは、ファームウェアレベルの完全消去や削除ファイルの復元を保証しません。
-
-- **実行環境：** Windows と、**Tkinter/Tcl-Tk を備えた標準の 64 ビット CPython 3.12** を使用してください。Python は事前にインストールしておく必要があります。**PyTorch は不要です。** Python 3.12 は推奨環境であり、より広いバージョン範囲での互換性を認定するものではありません。
-- **ダウンロードとインストール：** インストーラーだけでなく、[3.2.13 のパッケージディレクトリ全体](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)をダウンロードしてください。installer.py、package_manifest.json、すべての .nxd ファイルを同じ場所に置き、[インストール手順](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt)に従ってください。**承認済みの独立したホスト型ブラウザー体験版はありません。** HTML プレビューから物理ディスク操作を実行することはできません。
-- **安全性と検証：** 許可された書き込みを行う前に、データをバックアップし、**対象デバイスが正しいことを厳密に確認**してください。監査対象コードは、ブート・システム・パーティションの安全性フラグが不確かな場合に処理を停止し、範囲を検査して、部分的な検証を明確に報告します。テストは安全なファイルとモックを使用したもので、Windows/Tk での起動、管理者権限の確認画面、実デバイスへの書き込み、ネイティブ exFAT 操作を認定するものではありません。既存のオプションのネイティブバックエンドには、引き続き文書に記載された同意が必要です。[検証記録](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/RELEASE_VALIDATION.json)を参照してください。
-- **パッケージの上限：** .nxd データ構成ファイルは各 **10,000,000 バイト以下**、インストール前の配布ファイルは各 **20,000,000 バイト未満**です。復元後のファイル、インストール済みファイル、ダウンロード総量はこれを超える場合があり、これらの上限は適用されません。
+ネイティブ版には **Tkinter/Tcl-Tk を含む 64 ビット CPython 3.12** を使用します。PyTorch は不要です。リリースディレクトリ全体を取得し、[インストール手順](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt)に従ってください。ローカルの `--preview` は物理ディスクを列挙しません。物理書き込みはデータを永久に失わせる可能性があります。別の装置にバックアップし、対象を独立して確認してください。合成テストやブラウザーテストは Windows/UAC、物理メディア書き込み、実験的 exFAT バックエンドを認定するものではありません。ネイティブ 3.2.13 パッケージは変更していません。
 
 ## 利用条件とクレジット
 
-Rich Dunbar / Nexus Emerging Technology. Nexus が権利を持つものについては、個人利用および社内での商用テスト・評価が許可されます。配布、改変、本番環境への導入、その他の商用利用には、明示的な書面による同意が必要です。第三者のライセンスと既に付与された権利は変更されません。 [ライセンス](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE) · [評価用の追加許諾（英語）](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+Rich Dunbar / Nexus Emerging Technology。AI 支援によるコーディングを利用しています。Nexus が権利を保有する資料の個人利用と社内の商業的テスト・評価は許可されます。配布、変更、本番運用、およびその他の商業利用には明示的な書面同意が必要です。第三者ライセンスと既に付与された権利は変更されません。[許可と適用範囲](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md) · [ライセンス](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE)。
+
+[English](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/%23-NEXUS-Imaging-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(Korean))
 
 ---
 
