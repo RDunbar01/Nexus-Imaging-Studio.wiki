@@ -1,35 +1,26 @@
 # Nexus Imaging Studio
 
-Windows disk-imaging and removable-media tools for the Nexus OS development workflow. Version **3.2.13** combines image writing, backup, partition management and verification in a Python/Tk desktop application.
+**Browser edition 1.0 · Windows desktop 3.2.13**
 
-**[Download the desktop components](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)** · [README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
+**[Open the browser trial](https://rdunbar01.github.io/Nexus-Imaging-Studio/Nexus_Imaging_Studio_Browser_v1.html)** · [Desktop download](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13) · [Current README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
 
-**Flashing, formatting, repartitioning and logical erase can permanently destroy data. Back up the whole disk to another physical device, verify the target identity and use disposable media for evaluation.**
+## Browser tools
 
-## What it does
+Select a local, uncompressed image or use **Try synthetic image**. The browser inspects MBR partition bounds/overlap, primary GPT header and table CRCs/geometry, and ISO 9660 signatures. It calculates SHA-256 in a background worker using 4 MiB chunks, compares a supplied hash, and exports inspection JSON, session logs and a non-executable preparation checklist. Nothing is uploaded; no Python or PyTorch is required.
 
-- Write supported disk images to selected removable media and report readback verification coverage.
-- Back up removable disks to raw images with SHA-256 and acquisition records.
-- Inspect and manage partitions, format supported volumes and assign drive letters when the layout and available space permit.
-- Scan supported read-only disk images for deleted-file candidates and extract selected results to a separate destination.
-- Perform verified logical overwrites and record operation status, errors and bounded recovery responses through AEGIS.
+The single HTML embeds its interface, algorithms and worker code for quick online evaluation and offline use after download. This packaging does not provide access to Windows raw disks. **The browser cannot flash, format, erase, back up, repair or recover physical drives.** Capacity is manually entered, not detected. GPT tables are limited to 4 MiB; backup GPT, filesystems, bootloaders and physical media are not validated. A signature or matching checksum is not proof of bootability or publisher identity.
 
-## Engineering contribution
+## Desktop tools and engineering contribution
 
-The desktop workflow and AEGIS safety layer bring target-identity checks, protected-disk guards, bounds checks, operation logs and explicit partial-verification reporting to raw disk I/O and Windows storage facilities. AEGIS uses deterministic responses to recognized errors. Its safeguards do not replace checking the selected disk.
+The separate Windows application supports image writing/readback, raw backup, partition/volume management and supported read-only image recovery workflows. Its AEGIS layer uses deterministic error responses, target-identity checks, protected-disk guards, bounds checks, logs and explicit partial-verification reporting. The browser edition exposes a lower-risk, read-only preparation stage without installing the privileged desktop workflow.
 
-## Installation, safety and limits
+Use **64-bit CPython 3.12 with Tkinter/Tcl-Tk** for the native package; there is no PyTorch dependency. Download the entire release directory and follow [installation instructions](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt). The local `--preview` mode does not enumerate physical drives. Physical writes can permanently destroy data: back up to a different device and independently confirm the target. Windows/UAC/physical-media and experimental native exFAT behavior are not qualified by browser or synthetic tests. The native 3.2.13 package is unchanged.
 
-For a non-destructive local interface preview, install with `python installer.py --no-launch`, then run `python Nexus_Imaging_Studio_v3_2_13_Experimental_exFAT.pyw --preview` from the extracted directory. Preview mode does not enumerate physical disks or enable hardware operations. A successful image write does not make every ISO USB-bootable; logical overwrite does not guarantee firmware-level sanitization or deleted-file recovery.
+## Use and credits
 
-- **Runtime:** use Windows and standard **64-bit CPython 3.12 with Tkinter/Tcl-Tk**. Python must already be installed. **PyTorch is not required.** Python 3.12 is the recommended interpreter, not certification of a broader Python-version range.
-- **Download and installation:** download the entire [3.2.13 package directory](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13), not just the installer. Keep installer.py, package_manifest.json and all .nxd files together; follow the [installation instructions](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt). There is **no approved standalone hosted browser trial**. An HTML preview cannot perform physical-disk operations.
-- **Safety and validation:** back up data and verify the **exact target device** before any authorized write. The audited code fails closed when boot/system/partition safety flags are uncertain, checks bounds and distinguishes partial verification. Tests used safe files and mocks; they do **not** qualify Windows/Tk launch, administrator prompts, real-device writes or native exFAT operations. Existing optional native backends still require their documented consent. See the [validation record](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/RELEASE_VALIDATION.json).
-- **Package limits:** each .nxd data component is at most **10,000,000 bytes**; each individual distributed file, before installation, is **below 20,000,000 bytes**. Reconstructed files, installed files and the total download can be larger; these limits do not apply to them.
+Rich Dunbar / Nexus Emerging Technology, with AI-assisted coding. Personal use and internal commercial testing/evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party and previously granted rights remain unchanged. [Permission and scope](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md) · [License](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE).
 
-## Use and attribution
-
-Rich Dunbar / Nexus Emerging Technology. Personal use and internal commercial testing and evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party licenses and previously granted rights remain unchanged. [license](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE) · [evaluation permission (English)](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+[English](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/%23-NEXUS-Imaging-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(Korean))
 
 ---
 
