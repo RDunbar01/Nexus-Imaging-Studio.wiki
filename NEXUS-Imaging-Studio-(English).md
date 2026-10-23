@@ -1,13 +1,35 @@
-## Current release: 3.2.13
+# Nexus Imaging Studio
 
-Nexus Imaging Studio **3.2.13** is published as experimental Windows disk-imaging and formatting software. Its source, installer and package components are available; publication is **not Windows or hardware certification**. Use the matching application, installer, manifest and data files together. The previous baseline was 3.2.12.
+Windows disk-imaging and removable-media tools for the Nexus OS development workflow. Version **3.2.13** combines image writing, backup, partition management and verification in a Python/Tk desktop application.
+
+**[Download the desktop components](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)** · [README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
+
+**Flashing, formatting, repartitioning and logical erase can permanently destroy data. Back up the whole disk to another physical device, verify the target identity and use disposable media for evaluation.**
+
+## What it does
+
+- Write supported disk images to selected removable media and report readback verification coverage.
+- Back up removable disks to raw images with SHA-256 and acquisition records.
+- Inspect and manage partitions, format supported volumes and assign drive letters when the layout and available space permit.
+- Scan supported read-only disk images for deleted-file candidates and extract selected results to a separate destination.
+- Perform verified logical overwrites and record operation status, errors and bounded recovery responses through AEGIS.
+
+## Engineering contribution
+
+The desktop workflow and AEGIS safety layer bring target-identity checks, protected-disk guards, bounds checks, operation logs and explicit partial-verification reporting to raw disk I/O and Windows storage facilities. AEGIS uses deterministic responses to recognized errors. Its safeguards do not replace checking the selected disk.
+
+## Installation, safety and limits
+
+For a non-destructive local interface preview, install with `python installer.py --no-launch`, then run `python Nexus_Imaging_Studio_v3_2_13_Experimental_exFAT.pyw --preview` from the extracted directory. Preview mode does not enumerate physical disks or enable hardware operations. A successful image write does not make every ISO USB-bootable; logical overwrite does not guarantee firmware-level sanitization or deleted-file recovery.
 
 - **Runtime:** use Windows and standard **64-bit CPython 3.12 with Tkinter/Tcl-Tk**. Python must already be installed. **PyTorch is not required.** Python 3.12 is the recommended interpreter, not certification of a broader Python-version range.
 - **Download and installation:** download the entire [3.2.13 package directory](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13), not just the installer. Keep installer.py, package_manifest.json and all .nxd files together; follow the [installation instructions](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt). There is **no approved standalone hosted browser trial**. An HTML preview cannot perform physical-disk operations.
 - **Safety and validation:** back up data and verify the **exact target device** before any authorized write. The audited code fails closed when boot/system/partition safety flags are uncertain, checks bounds and distinguishes partial verification. Tests used safe files and mocks; they do **not** qualify Windows/Tk launch, administrator prompts, real-device writes or native exFAT operations. Existing optional native backends still require their documented consent. See the [validation record](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/RELEASE_VALIDATION.json).
 - **Package limits:** each .nxd data component is at most **10,000,000 bytes**; each individual distributed file, before installation, is **below 20,000,000 bytes**. Reconstructed files, installed files and the total download can be larger; these limits do not apply to them.
 
-**Current licensing:** Nexus-owned software is for **personal, non-commercial use only**. Other use, including commercial use, modification or redistribution, requires express written consent from the rights holder. Third-party components retain their own licenses and notices; previously granted rights and rights that cannot lawfully be restricted remain unchanged. See the [current README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md).
+## Use and attribution
+
+Rich Dunbar / Nexus Emerging Technology. Personal use and internal commercial testing and evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party licenses and previously granted rights remain unchanged. [license](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE) · [evaluation permission (English)](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ---
 
