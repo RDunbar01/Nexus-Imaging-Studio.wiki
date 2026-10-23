@@ -1,35 +1,26 @@
 # Nexus Imaging Studio
 
-Nexus OS 개발 작업을 위한 Windows 디스크 이미징 및 이동식 미디어 도구입니다. 버전 **3.2.13**은 이미지 쓰기, 백업, 파티션 관리와 검증을 Python/Tk 데스크톱 애플리케이션으로 제공합니다.
+**브라우저 버전 1.0 · Windows 데스크톱 버전 3.2.13**
 
-**[데스크톱 구성 요소 다운로드](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)** · [README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
+**[브라우저에서 체험하기](https://rdunbar01.github.io/Nexus-Imaging-Studio/Nexus_Imaging_Studio_Browser_v1.html)** · [Windows 앱 다운로드](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13) · [현재 README](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/README.md)
 
-**플래싱, 포맷, 재파티션 및 논리적 삭제는 데이터를 영구적으로 파괴할 수 있습니다. 전체 디스크를 다른 물리 장치에 백업하고 대상 장치를 확인하세요. 평가에는 버려도 되는 미디어를 사용하세요.**
+## 브라우저 기능
 
-## 주요 기능
+로컬의 압축되지 않은 이미지를 선택하거나 **Try synthetic image**로 명시적으로 생성된 테스트 이미지를 사용하세요. MBR 파티션 범위와 겹침, 기본 GPT 헤더 및 테이블의 CRC와 배치, ISO 9660 서명을 확인합니다. 백그라운드 worker에서 4 MiB 단위로 SHA-256을 계산하고 입력한 참조 해시와 비교하며, 검사 JSON·로그·실행 명령이 아닌 준비 체크리스트를 저장할 수 있습니다. 파일은 업로드되지 않습니다. Python과 PyTorch는 필요하지 않습니다.
 
-- 지원되는 디스크 이미지를 선택한 이동식 미디어에 쓰고 읽기 검증 범위를 보고.
-- 이동식 디스크를 raw 이미지로 백업하고 SHA-256 및 획득 기록 저장.
-- 레이아웃과 여유 공간이 허용하는 범위에서 파티션 확인·관리, 지원 볼륨 포맷 및 드라이브 문자 지정.
-- 지원되는 읽기 전용 디스크 이미지에서 삭제 파일 후보를 찾고 선택한 결과를 별도 위치로 추출.
-- 검증된 논리적 덮어쓰기를 수행하고 AEGIS로 작업 상태, 오류와 제한된 복구 대응 기록.
+단일 HTML에 인터페이스, 알고리즘과 worker를 포함하여 온라인 평가와 다운로드 후 오프라인 사용을 간단하게 합니다. 이것이 Windows 원시 디스크 접근 권한을 제공하지는 않습니다. **브라우저에서는 물리 드라이브 플래싱, 포맷, 삭제, 백업, 수리 또는 복구를 수행할 수 없습니다.** 용량은 자동 감지가 아닌 수동 입력입니다. GPT 테이블 검사는 4 MiB로 제한됩니다. 백업 GPT, 파일 시스템, 부트로더와 물리 미디어는 검증하지 않습니다. 서명이나 해시 일치만으로 부팅 가능성 또는 배포자의 신원을 증명할 수 없습니다.
 
-## 기술적 기여
+## 데스크톱 기능과 기술적 기여
 
-데스크톱 작업 흐름과 AEGIS 안전 계층은 raw 디스크 I/O 및 Windows 저장소 기능에 대상 식별, 보호 디스크 차단, 범위 검사, 작업 로그 및 부분 검증의 명시적 보고를 결합합니다. AEGIS는 인식된 오류에 결정론적으로 대응합니다. 이러한 안전장치가 선택한 디스크의 확인을 대신하지는 않습니다.
+별도 Windows 앱은 이미지 쓰기·읽기 검증, raw 백업, 파티션·볼륨 관리 및 지원되는 읽기 전용 이미지의 복구 작업을 제공합니다. AEGIS는 결정론적 오류 대응, 대상 디스크 식별, 보호 디스크 차단, 범위 검사, 로그 및 부분 검증의 명시적 보고를 결합합니다. 브라우저 버전은 권한이 필요한 데스크톱 작업 흐름을 설치하지 않고 읽기 전용 준비 단계를 평가할 수 있게 합니다.
 
-## 설치, 안전 및 제한
-
-비파괴 로컬 인터페이스 미리보기는 `python installer.py --no-launch`로 설치한 뒤 추출 디렉터리에서 `python Nexus_Imaging_Studio_v3_2_13_Experimental_exFAT.pyw --preview`를 실행하세요. 미리보기 모드는 물리 디스크를 열거하거나 하드웨어 작업을 활성화하지 않습니다. 이미지 쓰기에 성공했다고 모든 ISO가 USB 부팅을 지원하는 것은 아닙니다. 논리적 덮어쓰기는 펌웨어 수준의 완전 삭제나 삭제 파일 복구를 보장하지 않습니다.
-
-- **실행 환경:** Windows와 **Tkinter/Tcl-Tk를 포함한 표준 64비트 CPython 3.12**를 사용하세요. Python은 미리 설치되어 있어야 합니다. **PyTorch는 필요하지 않습니다.** Python 3.12는 권장 인터프리터이며, 더 넓은 Python 버전 범위의 호환성을 인증하는 것은 아닙니다.
-- **다운로드 및 설치:** 설치 프로그램만 받지 말고 [3.2.13 패키지 디렉터리 전체](https://github.com/RDunbar01/Nexus-Imaging-Studio/tree/main/releases/3.2.13)를 다운로드하세요. installer.py, package_manifest.json 및 모든 .nxd 파일을 함께 보관하고 [설치 지침](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt)을 따르세요. **승인된 독립형 호스팅 브라우저 체험판은 없습니다.** HTML 미리보기로 물리 디스크 작업을 실행할 수 없습니다.
-- **안전 및 검증:** 승인된 쓰기 작업을 수행하기 전에 데이터를 백업하고 **정확한 대상 장치**를 확인하세요. 감사된 코드는 부팅·시스템·파티션 안전성 플래그가 불확실하면 작업을 차단하고, 범위를 검사하며, 부분 검증 결과를 구분해 보고합니다. 테스트는 안전한 파일과 모의 객체를 사용했습니다. 따라서 Windows/Tk 실행, 관리자 권한 확인 창, 실제 장치 쓰기 또는 네이티브 exFAT 작업을 검증한 것이 아닙니다. 기존 선택적 네이티브 백엔드에는 문서에 명시된 동의가 여전히 필요합니다. [검증 기록](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/RELEASE_VALIDATION.json)을 확인하세요.
-- **패키지 크기 제한:** .nxd 데이터 구성 파일은 각각 **10,000,000바이트 이하**, 설치 전 개별 배포 파일은 각각 **20,000,000바이트 미만**입니다. 복원된 파일, 설치된 파일 및 전체 다운로드는 더 클 수 있으며, 이러한 크기 제한이 적용되지 않습니다.
+네이티브 패키지에는 **Tkinter/Tcl-Tk를 포함한 64비트 CPython 3.12**를 사용하세요. PyTorch는 필요하지 않습니다. 릴리스 디렉터리 전체를 다운로드하고 [설치 지침](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/releases/3.2.13/INSTALL.txt)을 따르세요. 로컬 `--preview` 모드는 물리 디스크를 열거하지 않습니다. 물리 쓰기는 데이터를 영구적으로 파괴할 수 있으므로 다른 장치에 백업하고 대상을 독립적으로 확인하세요. 합성 및 브라우저 테스트는 Windows/UAC, 실제 미디어 쓰기 또는 실험적 exFAT 백엔드를 인증하지 않습니다. 네이티브 3.2.13 패키지는 변경하지 않았습니다.
 
 ## 이용 조건 및 제작
 
-Rich Dunbar / Nexus Emerging Technology. Nexus가 권리를 보유한 자료는 개인적 이용과 내부 상업적 테스트 및 평가에 사용할 수 있습니다. 배포, 수정, 운영 환경 배포 및 그 밖의 상업적 이용에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이미 부여된 권리는 변경되지 않습니다. [라이선스](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE) · [평가 추가 허가(영문)](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+Rich Dunbar / Nexus Emerging Technology. AI 지원 코딩을 사용했습니다. Nexus 소유 자료의 개인적 이용과 내부 상업적 테스트·평가는 허용됩니다. 배포, 수정, 운영 환경 배포 및 그 밖의 상업적 이용에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이미 부여된 권리는 변경되지 않습니다. [허가 및 범위](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md) · [라이선스](https://github.com/RDunbar01/Nexus-Imaging-Studio/blob/main/LICENSE).
+
+[English](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/%23-NEXUS-Imaging-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-Imaging-Studio/wiki/NEXUS-Imaging-Studio-(Korean))
 
 ---
 
